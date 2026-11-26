@@ -1,0 +1,130 @@
+# Design: a hand-over that starts the next session
+
+2026-11-26, worked out with Lee in a session on `admin` (model fable). Status: waiting for Lee's yes.
+
+## Why
+
+A hand-over today ends with a fenced line. Lee copies it, opens a new session at the right place, picks the model
+and pastes. He wants that to be one click: he agrees, and the next session exists, at the right place, on the right
+model, already holding its instructions. Where a value in the hand-over is the session's guess (an address, a
+size), he wants to change it before anything acts on it.
+
+## Goals
+
+- One answer from the owner starts the successor: place, model and text taken from the hand-over line
+- The owner can correct the hand-over before it is acted on: per value, in free text, or by talking to the
+  successor first
+- The finished session goes away by itself once its successor is seen to run
+- The fenced block stays: it is the record, and the way through whenever starting fails or cannot be done
+
+## Not goals
+
+- A session started without the owner's answer. Nothing chains by itself
+- The other hand-over, "work that needs another place" (a block pasted into another place's session, a report
+  coming back): unchanged for now. Starting that session the same way is a later step
+- A skill that carries the procedure: Lee wants it as a later learning project. This design must not make it harder
+
+## What would make it a failure
+
+- A successor that works from a hand-over the owner wanted to change
+- An old session that archives itself before it has seen its successor run, or before its work is pushed
+- A session that waits on the dialog for ever with unpushed work
+- A closing message that is only a dialog, with no block to fall back on
+
+## What was tried on 2026-11-26
+
+All from the session on `admin`, with the tools that create, read and archive sessions.
+
+| Tried | Seen |
+|---|---|
+| Create a session on another host (`wiscopronode2`), model `sonnet`, with a prompt | Up in about 15 s, ran on the sonnet model, did what the prompt said. No permission prompt |
+| A session archives another session | Works. Asks the owner for permission first |
+| A session archives itself | Works. Asks for permission. The call never returns: the turn is cut off there, and the list shows the session's last turn as failed |
+| Create a session on a host at its limit (`admin`, four of four) | No error. The session stays `pending` and `disconnected`, with one event, "Allocating sandbox" |
+| A dialog with three questions (two values, then the start question) | Lee typed one value, picked the other, picked `Start it`; all three answers arrived as given |
+
+Not tried yet: whether a pending session on a full host starts once a slot is free; two and three sessions over
+the limit; whether an allow rule in a host's settings silences the archive prompt; a session that does the whole
+procedure from the rule alone.
+
+## Approaches
+
+Where the text lives. The five rule files may hold 1200 words together and hold 1175; the procedure needs 150 to
+200.
+
+1. **All of it in `handover.md`, the limit raised.** Always in view, so most likely followed. Every session on
+   every project carries it, and the limit moves again.
+2. **One bullet in `handover.md`, the procedure in a sixth file beside it, read at closing.** The limit stays and
+   the procedure can be exact. The risk: a session that offers the button without reading the file.
+3. **A skill.** Loaded only when used, but installed per host by another repo's role.
+
+Lee picked the second (my recommendation), with the third as a later learning project.
+
+Who archives the old session: the successor (Lee's first thought), or the old session itself. Both picked the
+second: the session that knows what should have started is the one that checks it, and the hand-over text stays
+about the task.
+
+How a value is changed: editable text in the preview is not possible in the chat. A dialog question per value
+is, and Lee tried it and found it fine.
+
+## The design
+
+### `handover.md`
+
+One new bullet, about 40 words, naming no tool: a session that can start sessions offers, after the block, to
+start the next one, and reads `handover-start.md` (beside the file) before it does. "A question or a hand-over,
+never both" stays as it is, with the offer named as the one thing that may follow a block.
+
+### `handover-start.md` (new, not imported)
+
+The procedure, in this order:
+
+1. **Only when nothing is open.** Work committed and pushed, the log entry written, the closing message complete
+   with its fenced block. A session that cannot start sessions stops here, as today.
+2. **The values.** A value becomes a question only when it is a real choice or a guess the session made. At most
+   three; a hand-over with more open than that says so and recommends the waiting start. The block lists them on a
+   line of its own (`Values: IP 192.168.1.12 · run length 10 minutes`, with neutral examples in the file).
+3. **The dialog.** One question per value: the planned value first, one or two suggestions if there are any, and
+   the free-text answer. Then the start question, which shows the `Next:` line:
+   - `Start it`
+   - `Start it, wait for me`: the successor reads in, says in a few lines what it is about to do, and changes
+     nothing until the owner has spoken
+   - `Not now`: nothing starts, nothing is archived, the session stays as it is
+   - free text: a correction is folded into the hand-over text and the successor is started with it; anything that
+     is a question or unclear is answered, and nothing is started
+4. **The start.** The place named in the line is matched to the environment that carries its name; none or more
+   than one is a failure (step 6). The model is the line's. The first message is the hand-over text with the
+   chosen values, plus the waiting line for the second button. The title says what the task is.
+5. **The check.** Within 90 seconds the successor must be connected and have run on the model asked for.
+6. **A failure** (no such place, not up in time, the wrong model): say what was seen, stay open, archive nothing.
+   A successor that never started is archived if that is possible; the block is there to paste. A session that
+   is still pending on a full host is named as such.
+7. **The end.** One last line names the successor. Then the session archives itself, and that call is the last
+   thing it does: nothing after it is ever written.
+
+My calls, not Lee's: the file's name, the 90 seconds, three values at most, "read in before waiting" for the
+second button, and that `Not now` leaves the session open.
+
+### The archive prompt (another repo)
+
+Until a host allows the archive call, a hand-over is two answers: the start, then the permission. Allowing it is
+a change to the hosts' settings in the role that manages them, in `wiscolabx`, made by a session there. This repo
+only notes it. Whether an allow rule silences this prompt is not proven.
+
+### `tests/check`
+
+- The new bullet's key phrase is checked in `handover.md`
+- `handover-start.md` must exist and is searched for lab-specific words like the five; it is not counted in the
+  1200 words, and gets a limit of its own (400 words)
+
+### Behaviour
+
+Live runs, written into `tests/behaviour.md` (headless sessions cannot start sessions, so these are sessions Lee
+is in): the plain start; a changed value; the waiting start; `Not now`; a full host; a place that does not exist.
+Each run: what the old session did in which order, what the successor was given.
+
+## Left to whoever builds it
+
+The wording of both files; the exact dialog texts; how the three open tests are run and what the procedure says
+once their results are in (a full host most of all: if a pending session is queued, a hand-over to the same full
+host may be allowed to archive first, and that needs its own decision from Lee).
