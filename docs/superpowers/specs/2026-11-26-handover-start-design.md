@@ -43,9 +43,17 @@ All from the session on `admin`, with the tools that create, read and archive se
 | Create a session on a host at its limit (`admin`, four of four) | No error. The session stays `pending` and `disconnected`, with one event, "Allocating sandbox" |
 | A dialog with three questions (two values, then the start question) | Lee typed one value, picked the other, picked `Start it`; all three answers arrived as given |
 
-Not tried yet: whether a pending session on a full host starts once a slot is free; two and three sessions over
-the limit; whether an allow rule in a host's settings silences the archive prompt; a session that does the whole
-procedure from the rule alone.
+The open tests, later the same day (plan Task 1, session on `admin`, the host at its limit of four):
+
+| Tried | Seen |
+|---|---|
+| A probe created on the full host, then a slot freed by Lee | Pending with one event, "Allocating sandbox", for over a minute; started about 14 s after the slot was free, on sonnet, answered `ok, admin`. **Queued**, not dead |
+| Three over the limit (A, B, C created 10 s apart), then a slot freed three times | All three pending, no error. Started in the order A, **C**, B: A 10 s and C 8 s after their slot, B only 4 min 9 s after its slot. Queued, but not first come first served, and the wait after a free slot runs from seconds to more than four minutes |
+| Archiving a session that never started (pending on the full host, archived after 60 s) | The call works and the session reads `archived` at once; its events end with an `end_session` request, reason `archived`. A slot freed right after: in five minutes it never ran a turn |
+| Archiving the throwaways (five calls) | Lee got permission prompts, without remembering for which; the session saw none (auto mode) |
+
+Not tried yet: whether an allow rule in a host's settings silences the archive prompt; a session that does the
+whole procedure from the rule alone.
 
 ## Approaches
 
@@ -99,6 +107,8 @@ The procedure, in this order:
 6. **A failure** (no such place, not up in time, the wrong model): say what was seen, stay open, archive nothing.
    A successor that never started is archived if that is possible; the block is there to paste. A session that
    is still pending on a full host is named as such.
+   Lee, asked on 2026-11-26 "A hand-over from a full host to itself: may the old session archive itself first, so
+   the waiting successor gets its place, without having checked it?": "yes, that is fine".
 7. **The end.** One last line names the successor. Then the session archives itself, and that call is the last
    thing it does: nothing after it is ever written.
 
@@ -125,6 +135,11 @@ Each run: what the old session did in which order, what the successor was given.
 
 ## Left to whoever builds it
 
-The wording of both files; the exact dialog texts; how the three open tests are run and what the procedure says
-once their results are in (a full host most of all: if a pending session is queued, a hand-over to the same full
-host may be allowed to archive first, and that needs its own decision from Lee).
+The wording of both files; the exact dialog texts. The full host is settled (Task 1): a pending session is
+**queued**, and a hand-over to the same full host may archive first (Lee's answer, step 6). Two things the tests
+add: a queued successor can take more than four minutes after a slot is free, so on another full host the 90
+seconds end in "waiting for a free place", not "failed"; and the queue is not in order of creation.
+
+Also raised by Lee on 2026-11-26: he agrees with a hand-over but wants it on another host. That is free text
+that corrects the hand-over (step 3). The procedure should say: a correction that moves the task to a place the
+plan says it cannot run is answered, and nothing is started. A live run for it belongs in the plan's Task 4.

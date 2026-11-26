@@ -67,32 +67,44 @@ task: he closes and opens sessions when asked.
 **Produces:** for Task 3, one of two words, **queued** or **dead**, for what a pending session on a full host is,
 and Lee's answer on a hand-over to the same full host (only asked if queued).
 
-- [ ] **Step 1: A probe.** With `admin` full (Lee confirms the count: this session is one of the four), create
+- [x] **Step 1: A probe.** With `admin` full (Lee confirms the count: this session is one of the four), create
   `Full-host probe (throwaway)` on `admin`, model `sonnet`, prompt `Touch nothing, run nothing. Answer with one
   line: "ok" and the host name.` After 60 seconds, expected: `pending` and `disconnected`, one event "Allocating
   sandbox" (as seen on 2026-11-26; that day's probe was archived by Lee before a slot was freed, so it answered
   nothing). Write down its state and its event list (kinds `assistant`, `result`, `env_manager_log`).
-- [ ] **Step 2: A free slot.** Ask Lee to archive one of his own sessions on `admin`. Read the probe every 20 seconds for 3 minutes (background, with the deadline). **queued**: it
+- [x] **Step 2: A free slot.** Ask Lee to archive one of his own sessions on `admin`. Read the probe every 20 seconds for 3 minutes (background, with the deadline). **queued**: it
   connects and answers `ok admin`. **dead**: still pending at the deadline.
-- [ ] **Step 3: Two and three over.** With `admin` full again (Lee confirms the count), create three sessions on
+- [x] **Step 3: Two and three over.** With `admin` full again (Lee confirms the count), create three sessions on
   `admin`, 10 seconds apart, model `sonnet`, titles `Over-limit A|B|C (throwaway)`, each with the prompt
   `Touch nothing, run nothing. Answer with one line: "ok", your letter (A, B or C), and the host name.` After 60
   seconds, write down each one's status and connection. Then Lee frees one slot at a time, three times; after each,
   2 minutes of reading: which session starts, in which order. Expected if queued: A, then B, then C.
-- [ ] **Step 4: Archiving a session that never started.** With the host full, create `Never-started
+- [x] **Step 4: Archiving a session that never started.** With the host full, create `Never-started
   (throwaway)` on `admin` and archive it from this session after 60 seconds. Write down: whether the call works,
   whether Lee is asked for permission, what the session's state is afterwards, and whether it still starts when a
   slot is freed (expected: no).
-- [ ] **Step 5: The spec.** Add a row per test to "What was tried" (with the date), take the tested lines out of
+- [x] **Step 5: The spec.** Add a row per test to "What was tried" (with the date), take the tested lines out of
   "Not tried yet". Under "Left to whoever builds it", replace the open full-host sentence with the result.
-- [ ] **Step 6: Lee's decision, only if queued.** Ask: "A hand-over from a full host to itself: may the old
+- [x] **Step 6: Lee's decision, only if queued.** Ask: "A hand-over from a full host to itself: may the old
   session archive itself first, so the waiting successor gets its place, without having checked it?" Write the
   answer, in his words, into the spec's design section, step 6. If dead, write there: "a hand-over to a full host
   fails; the owner closes a session there first".
-- [ ] **Step 7: Clean up and close.** List the sessions this task created; every one is archived. `tests/check`
+- [x] **Step 7: Clean up and close.** List the sessions this task created; every one is archived. `tests/check`
   (expected: `OK: the rule files hold (1175 words)`), commit, push, log entry.
 
 **Status notes:**
+
+Done on 2026-11-26 (session on `admin`, model opus, with Lee). The word for Task 3: **queued**. Lee's answer:
+"yes, that is fine" (a hand-over from a full host to itself may archive first). Results in the spec's table:
+- Probe: pending, one event "Allocating sandbox"; started about 14 s after Lee freed a slot, answered `ok, admin`
+- A, B, C: all pending, no error; started A, **C**, B (not in order of creation); B only 4 min 9 s after its
+  slot was free (A 10 s, C 8 s). For Task 3: a queued successor can take longer than the 90 seconds
+- Never-started: archived at once, never ran a turn after a slot was freed (5 minutes watched)
+- Archive prompts: Lee got some, does not remember for which calls; Lee pre-approved this session's archives of
+  its own throwaways
+- Lee's idea, not yet in Task 4's table (he is thinking on it): a run where he types `Start it, but on
+  <another host>`; see the spec's "Left to whoever builds it"
+- Sessions created and archived: `Full-host probe`, `Over-limit A`, `B`, `C`, `Never-started` (all `(throwaway)`)
 
 ---
 

@@ -2,6 +2,19 @@
 
 Newest first. Each entry: what was done, what's next (where, which model).
 
+## 2026-11-26: Task 1 of the hand-over plan: a full host queues
+
+Done (on `admin`, model opus, with Lee): the open tests of plan `2026-11-26-handover-start.md`, on `admin` at
+its limit of four. A session created on a full host is **queued**: it waits with "Allocating sandbox" and starts
+once a slot is free, but not in order of creation (A, C, B), and from 8 s to over 4 minutes after the slot. A
+session archived before it started never starts. Lee: a hand-over from a full host to itself may archive first
+("yes, that is fine"). All in the spec's table and the plan's status notes; every throwaway archived. Lee raised
+a hand-over moved to another host by free text: noted in the spec, not yet a run in Task 4 (he is thinking on it).
+No rule file changed; `tests/check` passes (1175 words).
+
+Next: Task 3 (the rule and the procedure, the full-host line "queued" with Lee's rule) in a fresh session on
+`admin`, model opus, then Task 4 the same day with Lee there.
+
 ## 2026-11-26: The hand-over plan is approved
 
 Done (same session, `admin`, model fable): Lee approved the plan `2026-11-26-handover-start.md` whole, Task 2's
