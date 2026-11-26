@@ -115,7 +115,7 @@ only notes it. Whether an allow rule silences this prompt is not proven.
 
 - The new bullet's key phrase is checked in `handover.md`
 - `handover-start.md` must exist and is searched for lab-specific words like the five; it is not counted in the
-  1200 words, and gets a limit of its own (400 words)
+  1200 words, and gets a limit of its own (500 words; first 400, raised when the text was drafted)
 
 ### Behaviour
 

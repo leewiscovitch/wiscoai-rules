@@ -2,6 +2,26 @@
 
 Newest first. Each entry: what was done, what's next (where, which model).
 
+## 2026-11-26: Design and plan: a hand-over that starts the next session
+
+Done (on `admin`, model fable, with Lee): he asked whether a hand-over could be one click that opens the next
+session at the right place and model with its text. Worked out and tried live:
+- Design `docs/superpowers/specs/2026-11-26-handover-start-design.md` (approved by Lee): a dialog after the
+  closing block (`Start it`, `Start it, wait for me`, `Not now`, free text; a question per value that is the
+  session's guess), the successor checked within 90 seconds, the old session archives itself last. One bullet in
+  `handover.md`, the procedure in a sixth file `handover-start.md` that is not imported. A skill is a later
+  learning project
+- Tried (the design's table): a session created on another host and model from here works with no prompt;
+  archiving another session and oneself works but asks for permission, and the self-archive cuts the turn off; a
+  session created on a full host (`admin`, four of four) gives no error and stays pending
+- Plan `docs/superpowers/plans/2026-11-26-handover-start.md`, four tasks. Not yet approved by Lee
+- No rule file changed. `tests/check` passes (1175 words)
+- Left open on purpose: the session "Full-host test (throwaway)" (`session_01VNV1pXFkvq8N5CxH6fJxeU`) is still
+  pending on `admin`; it is Task 1's probe
+
+Next: Lee's yes on the plan; then Task 1 (the open tests) in a fresh session on `admin`, model opus, with Lee
+there.
+
 ## 2026-11-21: `working.md`: no hanging commands, no kill by name
 
 Done (on `admin`, model sonnet, after Lee reported two problems: `pkill` ending the Claude Code session, and
