@@ -2,6 +2,14 @@
 
 Newest first. Each entry: what was done, what's next (where, which model).
 
+## 2026-11-26: The hand-over plan is approved
+
+Done (same session, `admin`, model fable): Lee approved the plan `2026-11-26-handover-start.md` whole, Task 2's
+unprompted archive included. The probe session of the entry below is gone (Lee archived it to make room), so
+Task 1 now starts with a fresh probe. `admin`'s limit of four sessions stays for the tests; Lee raises it after.
+
+Next: Task 1 (the open tests) in a fresh session on `admin`, model opus, with Lee there.
+
 ## 2026-11-26: Design and plan: a hand-over that starts the next session
 
 Done (on `admin`, model fable, with Lee): he asked whether a hand-over could be one click that opens the next

@@ -4,6 +4,9 @@
 > owner's rule; no subagent per task). Steps use checkbox (`- [ ]`) syntax for tracking. Write what happened
 > under the task's "Status notes" before the session ends.
 
+Approved by Lee on 2026-11-26, with the three changes to the design it carries (the 1250 words, the 500 words,
+Tasks 3 and 4 on one day). `admin`'s limit of four stays for the tests and is raised afterwards.
+
 **Goal:** A closing session offers, after its hand-over block, to start the next session itself: at the block's
 place, on its model, with its text, after the owner's answer; then it archives itself.
 
@@ -64,14 +67,13 @@ task: he closes and opens sessions when asked.
 **Produces:** for Task 3, one of two words, **queued** or **dead**, for what a pending session on a full host is,
 and Lee's answer on a hand-over to the same full host (only asked if queued).
 
-- [ ] **Step 1: The probe from 2026-11-26.** Read the state of `session_01VNV1pXFkvq8N5CxH6fJxeU` ("Full-host test
-  (throwaway)", created on `admin` while it was full, prompt: answer `ok` and the host name). Expected: still
-  `pending` and `disconnected`, or already answered. Write down which, and its event list (kinds `assistant`,
-  `result`, `env_manager_log`).
-- [ ] **Step 2: A free slot.** If it is still pending: ask Lee how many sessions `admin` has open and to archive
-  one of his own. Read the probe every 20 seconds for 3 minutes (background, with the deadline). **queued**: it
+- [ ] **Step 1: A probe.** With `admin` full (Lee confirms the count: this session is one of the four), create
+  `Full-host probe (throwaway)` on `admin`, model `sonnet`, prompt `Touch nothing, run nothing. Answer with one
+  line: "ok" and the host name.` After 60 seconds, expected: `pending` and `disconnected`, one event "Allocating
+  sandbox" (as seen on 2026-11-26; that day's probe was archived by Lee before a slot was freed, so it answered
+  nothing). Write down its state and its event list (kinds `assistant`, `result`, `env_manager_log`).
+- [ ] **Step 2: A free slot.** Ask Lee to archive one of his own sessions on `admin`. Read the probe every 20 seconds for 3 minutes (background, with the deadline). **queued**: it
   connects and answers `ok admin`. **dead**: still pending at the deadline.
-  If the probe had already answered in Step 1, it was queued: ask Lee whether a slot had become free since.
 - [ ] **Step 3: Two and three over.** With `admin` full again (Lee confirms the count), create three sessions on
   `admin`, 10 seconds apart, model `sonnet`, titles `Over-limit A|B|C (throwaway)`, each with the prompt
   `Touch nothing, run nothing. Answer with one line: "ok", your letter (A, B or C), and the host name.` After 60
@@ -101,6 +103,9 @@ Where: a session on `admin` working in `wiscolabx`, started by Lee with the bloc
 repo. It can run any time after Task 1; until it is done a hand-over costs a second answer.
 
 **Produces:** for Task 4, whether a hand-over is one answer or two on the hosts.
+
+Lee approved this task on 2026-11-26, knowing what the rule allows ("yes, I approve of all (even task 2)"). The
+session in `wiscolabx` still says it in one sentence before it applies anything.
 
 - [ ] **Step 1:** Give Lee this block to paste into a fresh session on `admin`, model opus:
 
