@@ -2,6 +2,19 @@
 
 Newest first. Each entry: what was done, what's next (where, which model).
 
+## 2026-11-30: Notes on how the hand-over start meets scripted runs and `labx-chat`
+
+Done (on `admin`, model sonnet, in a `labx-chat`, with the owner): he asked for thoughts on this repo and wants to
+pick the hand-over start up again. Written as `docs/superpowers/specs/2026-11-30-handover-start-notes.md`: the
+start dialog is already the owner's yes at each gate of a chain of models; a results file left by the last session
+is a better hand-over than a transcript; `tests/check` is the guardrail pattern the lab's scripts want too, but the
+five files hold 1175 of 1200 words (a bullet and a sixth file, as `handover-start.md`, is this repo's answer); a
+`labx-chat` turn is headless and cannot start a session (its own `/next` belongs in that tool's rework). Comments
+only: no rule file changed, nothing built or run.
+
+Next: unchanged from the entry below: Task 3 (the rule and the procedure) in a fresh session on `admin`, model opus,
+then Task 4 with the owner there; read the notes first, and add the results-file run to Task 4.
+
 ## 2026-11-26: Task 1 of the hand-over plan: a full host queues
 
 Done (on `admin`, model opus, with Lee): the open tests of plan `2026-11-26-handover-start.md`, on `admin` at
